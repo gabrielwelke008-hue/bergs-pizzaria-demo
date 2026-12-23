@@ -1,0 +1,66 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#0f1013"><title>Painel da loja – Berg's (demonstração)</title>
+<style>
+@font-face{font-family:Outfit;src:url(../m/d8a316f7cbfa.woff2) format("woff2");font-weight:100 900}
+:root{color-scheme:dark;--red:#e3142d;--bg:#121317;--card:#202126;--up:#2f3038;--mut:#b3b4bd;--line:#383942;--ok:#4f7a0a;--gold:#e9c46c}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:#fff;font:400 16px/1.45 Outfit,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}:focus-visible{outline:3px solid #ff9a3c;outline-offset:2px}h1,h2,h3,p{margin:0}[hidden]{display:none!important}
+.w{width:min(1320px,100% - 32px);margin-inline:auto}
+.b{min-height:48px;padding:0 18px;border-radius:12px;background:var(--up);font-weight:600;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:#fff}.b.r{background:var(--red)}.b.g{background:var(--ok)}.b:active{transform:scale(.98)}
+#in{min-height:100svh;display:grid;place-items:center;padding:24px}#in>div{width:min(420px,100%);display:grid;gap:16px}#in img{height:58px;width:auto;justify-self:start}#in h1{font-size:32px;line-height:1.1;letter-spacing:-.02em}#in p{color:var(--mut)}
+.nota{background:#2b2616;color:#f3dfae;border-radius:12px;padding:12px 14px;font-size:15px}
+header{background:#0c0d10;position:sticky;top:0;z-index:5}header .w{display:flex;align-items:center;gap:12px;min-height:68px}header img{height:38px;width:auto}header h1{font-size:18px;font-weight:600;margin-right:auto}
+#lj{min-height:44px;padding:0 15px;border-radius:12px;font-weight:600;background:var(--ok)}#lj[aria-pressed=false]{background:var(--up);color:var(--mut)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:16px 0}.bar .sp{margin-left:auto;color:var(--mut)}.bar .sp b{color:#fff}
+.tb{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.tb button{flex:none;min-height:46px;padding:0 15px;border-radius:12px;font-weight:600;color:var(--mut)}.tb [aria-pressed=true]{background:var(--up);color:#fff}
+#cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start;padding-bottom:40px}#cols.fim{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.col h2{font-size:18px;font-weight:600;padding:4px 2px 10px;display:flex;gap:9px}.col h2 b{color:var(--mut);font-weight:500}.vz{color:var(--mut);border:1.5px dashed var(--line);border-radius:14px;padding:26px 18px;text-align:center}
+.p{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px}.p.nv{box-shadow:inset 0 0 0 2.5px var(--red)}.p.ch{animation:ch .6s 3}@keyframes ch{50%{background:#4a1a23}}
+.p .t{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.p .t h3{font-size:22px}.p .t span{color:var(--mut);font-size:15px}.p .c{margin:3px 0 12px;overflow-wrap:anywhere}.p .c small{display:block;color:var(--mut);font-size:15px}
+.p ul{list-style:none;margin:0;padding:10px 0;border-block:1px solid var(--line);display:grid;gap:8px}.p li{overflow-wrap:anywhere;font-weight:600}.p li small{display:block;font-weight:400;color:var(--gold);font-size:15px}
+.p .v{display:flex;justify-content:space-between;padding:11px 0 13px}.p .v b{font-size:19px}.p .a{display:flex;gap:8px;flex-wrap:wrap}.p .a .b:first-child{flex:1}.p .cl{display:inline-block;margin-top:8px;padding:10px 0;color:var(--mut);font-size:15px}
+#fl{padding-bottom:40px;max-width:760px}#fl p{color:var(--mut);margin-bottom:12px}.sb{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:56px;border-bottom:1px solid var(--line);padding:0 2px}.sb b{flex:1;font-weight:500}.sb span{padding:6px 13px;border-radius:99px;font-size:15px;font-weight:600;background:var(--ok)}.sb[aria-pressed=false] b{color:var(--mut)}.sb[aria-pressed=false] span{background:var(--up)}
+#av{position:fixed;left:50%;bottom:22px;transform:translate(-50%,140px);background:#fff;color:#15161a;font-weight:600;padding:13px 20px;border-radius:12px;transition:transform .25s;z-index:9;width:max-content;max-width:calc(100% - 32px)}#av.on{transform:translate(-50%,0)}
+@media(max-width:860px){#cols{grid-template-columns:minmax(0,1fr)}#cols:not(.fim) .col:not(.on){display:none}.col h2{display:none}.bar .sp{margin-left:0;width:100%}.bar .b{flex:1;padding:0 10px}header h1{font-size:16px}}
+@media(min-width:861px){.tb .fa{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="in"><div><img src="../m/77ec78de9843.webp" alt="Berg's"><h1>Painel da loja</h1><p>Aqui o dono recebe os pedidos e avisa o cliente a cada etapa.</p><p class="nota">Demonstração: não há senha, e só aparecem pedidos feitos neste mesmo aparelho e navegador. No sistema real, o dono entra com e-mail e senha.</p><button class="b r" id="en">Entrar no painel</button><a class="b" href="../">Voltar ao site</a></div></div>
+<div id="pn" hidden><header><div class="w"><img src="../m/77ec78de9843.webp" alt="Berg's"><h1>Painel</h1><button id="lj"></button></div></header>
+<main class="w"><div class="bar"><button class="b" id="sm">Simular pedido</button><a class="b" href="../" target="bergs_site">Abrir o site</a><p class="sp" id="rs"></p></div>
+<div class="tb" id="tb"></div><div style="height:14px"></div><div id="cols"></div><section id="fl" hidden></section></main></div><div id="av" role="status"></div>
+<script>{
+const SAB=["Calabresa", "Mussarela", "Nordestina", "Baiana", "Calabresa Catupiry", "4 Queijos", "5 Queijos", "Frango Catupiry", "Frango com Bacon", "Caipira", "Canadense", "Costela 3 Queijos", "Costela Mostarda e Mel", "Costela Barbecue", "Filé ao Gorgonzola", "Filé ao Catupiry", "Australiana", "Camarão", "Camarão ao Gorgonzola", "Salmão", "Portuguesa", "Pepperoni", "Marguerita", "Bacon", "Nuts", "M&Ms", "Banana Flambada", "Duo", "Ninho com Nutella", "Picanha do Sertão", "Picanha ao Creme de Alho", "Filé aos Queijos", "Ovomaltine", "Frango", "Cartola", "Vegetariana", "Palmito", "Oreo"];
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),R$=v=>'R$ '+v.toFixed(2).replace('.',',');
+const ler=(k,d)=>{try{return JSON.parse(localStorage[k])??d}catch{return d}},gr=(k,v)=>{try{localStorage[k]=JSON.stringify(v)}catch{av('Este navegador não deixou salvar')}};
+const loja=()=>({aberta:true,pausa:[],...ler('bergsLoja',{})}),peds=()=>ler('bergsPedidos',[]);
+let aba='0',vistos=new Set,dentro=false,conf=null,ac,tm;
+const av=t=>{$('#av').textContent=t;$('#av').classList.add('on');clearTimeout(tm);tm=setTimeout(()=>$('#av').classList.remove('on'),2600)};
+const nota=(f,t,d)=>{const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+.02+t;o.frequency.value=f;g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.3,s+.01);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d+.02)};
+const sino=()=>{window.sinos=(window.sinos||0)+1;try{ac.resume().then(()=>[0,.55].forEach(t=>{nota(988,t,.3);nota(1319,t+.15,.4)}))}catch{}};
+const ha=t=>{const m=Math.floor((Date.now()-t)/6e4);return m<1?'agora':m<60?`há ${m} min`:`há ${Math.floor(m/60)} h`};
+const ent=p=>p.modo=='Entrega',PX=p=>[ 'Aceitar e preparar',ent(p)?'Saiu para entrega':'Pronto para retirar',ent(p)?'Marcar como entregue':'Marcar como retirado'][p.st];
+const card=(p,n)=>`<article class="p${p.st==0?' nv':''}${n?' ch':''}"><div class="t"><h3>Nº ${+p.num}</h3><span>${p.st<0?'Recusado':p.st==3?'Finalizado':ha(p.t)}</span></div><p class="c">${esc(p.nome)}<small>${ent(p)?'Entrega: '+esc(p.end):'Vai retirar na loja'}</small></p><ul>${p.itens.map(i=>`<li>${+i.q}x ${esc(i.n)}${i.x.length?`<small>${i.x.map(esc).join('<br>')}</small>`:''}</li>`).join('')}</ul><div class="v"><span>${esc(p.pag)}</span><b>${R$(p.total)}</b></div>${p.st>=0&&p.st<3?`<div class="a"><button class="b ${p.st?'g':'r'}" data-go="${esc(p.id)}">${PX(p)}</button>${p.st==0?`<button class="b" data-no="${esc(p.id)}">${conf==p.id?'Confirmar recusa':'Recusar'}</button>`:''}</div>`:''}<a class="cl" href="../#pedido=${encodeURIComponent(p.id)}" target="bergs_site">Ver o que o cliente vê</a></article>`;
+const NM=['Novos','Na cozinha','Prontos'],VZ=['Nenhum pedido novo. Faça um no site ou toque em Simular pedido.','Os pedidos aceitos aparecem aqui.','Os pedidos prontos ou que saíram para entrega aparecem aqui.'];
+const pinta=()=>{if(!dentro)return;const P=peds(),L=loja(),hj=new Date().toDateString(),D=P.filter(p=>p.st>=0&&new Date(p.t).toDateString()==hj),nv=P.filter(p=>p.st==0&&!vistos.has(p.id));P.forEach(p=>vistos.add(p.id));
+if(nv.length){sino();av(nv.length>1?nv.length+' pedidos novos':'Pedido novo de '+nv[0].nome);if(matchMedia('(max-width:860px)').matches)aba='0'}
+document.title=(P.filter(p=>p.st==0).length?`(${P.filter(p=>p.st==0).length}) `:'')+"Painel da loja – Berg's (demonstração)";
+$('#lj').textContent=L.aberta?'Loja aberta':'Loja fechada';$('#lj').setAttribute('aria-pressed',L.aberta);
+$('#rs').innerHTML=`Hoje: <b>${D.length}</b> ${D.length==1?'pedido':'pedidos'}, <b>${R$(D.reduce((a,p)=>a+p.total,0))}</b>`;
+const at=+aba<3,mob=matchMedia('(max-width:860px)').matches;
+$('#tb').innerHTML=(mob?NM.map((n,i)=>[i,`${n} (${P.filter(p=>p.st==i).length})`]):[['0','Pedidos']]).concat([['3','Finalizados'],['4','Sabores']]).map(([k,n])=>`<button data-t="${k}" aria-pressed="${mob?aba==k:k=='0'?at:aba==k}">${n}</button>`).join('');
+$('#fl').hidden=aba!='4';$('#cols').hidden=aba=='4';$('#cols').className=aba=='3'?'fim':'';
+if(at)$('#cols').innerHTML=NM.map((n,i)=>{const l=P.filter(p=>p.st==i);return`<section class="col${aba==i?' on':''}"><h2>${n} <b>${l.length}</b></h2>${l.map(p=>card(p,nv.includes(p))).join('')||`<p class="vz">${VZ[i]}</p>`}</section>`}).join('');
+else if(aba=='3')$('#cols').innerHTML=(P.filter(p=>p.st==3||p.st<0).reverse().map(p=>card(p)).join('')||'<p class="vz">Nada finalizado ainda.</p>')+(P.length?'<p style="grid-column:1/-1"><button class="b" data-lp>'+(conf=='lp'?'Confirmar: apagar todos os pedidos':'Limpar pedidos de teste')+'</button></p>':'');
+else $('#fl').innerHTML='<p>Acabou um ingrediente? Pause o sabor e ele fica bloqueado no site.</p>'+SAB.map((n,i)=>{const on=!L.pausa.includes(n);return`<button class="sb" data-s="${i}" aria-pressed="${on}"><b>${esc(n)}</b><span>${on?'Disponível':'Pausado'}</span></button>`}).join('')};
+const muda=(id,st)=>{const P=peds(),p=P.find(p=>p.id==id);if(!p||p.st<0||p.st>2)return;p.st=st;p.h={...p.h,[st]:Date.now()};gr('bergsPedidos',P);av(st<0?'Pedido recusado. O cliente foi avisado.':'Pronto, o cliente já vê: '+[,'Preparando',ent(p)?'Saiu para entrega':'Pronto para retirar',ent(p)?'Entregue':'Retirado'][st]);pinta()};
+$('#en').onclick=()=>{try{ac=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}dentro=true;$('#in').hidden=true;$('#pn').hidden=false;scrollTo(0,0);pinta()};
+$('#lj').onclick=()=>{const L=loja();L.aberta=!L.aberta;gr('bergsLoja',L);av(L.aberta?'Loja aberta: o site aceita pedidos':'Loja fechada: o site não aceita pedidos');pinta()};
+$('#sm').onclick=()=>{const P=peds(),E=[['Cliente exemplo 1','Entrega','Rua de exemplo, 10, Centro','Pix',[{n:'Pizza G Nordestina / Calabresa',x:['Sem sachê','Obs.: sem cebola'],v:74.4,q:1}]],['Cliente exemplo 2','Retirar na casa','','Dinheiro',[{n:'Pizza G Portuguesa',x:['Com ketchup e maionese'],v:69.9,q:1},{n:'Pizza P Calabresa',x:['Sem sachê'],v:SABP,q:1}]]],e=E[P.length%2];P.push({id:Date.now().toString(36),num:P.reduce((a,p)=>Math.max(a,p.num),100)+1,t:Date.now(),nome:e[0],modo:e[1],end:e[2],pag:e[3],itens:e[4],total:Math.round(e[4].reduce((a,i)=>a+i.v*i.q,0)*100)/100,st:0,h:{0:Date.now()}});gr('bergsPedidos',P);pinta()};
+const SABP=43.9;
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.t){aba=d.t;conf=null;pinta()}else if(d.go){const p=peds().find(p=>p.id==d.go);if(p)muda(d.go,p.st+1)}
+else if(d.no){if(conf==d.no){conf=null;muda(d.no,-1)}else{conf=d.no;pinta()}}
+else if('lp'in d){if(conf=='lp'){conf=null;gr('bergsPedidos',[]);av('Pedidos de teste apagados')}else conf='lp';pinta()}
+else if(d.s){const L=loja(),n=SAB[d.s],i=L.pausa.indexOf(n);i<0?L.pausa.push(n):L.pausa.splice(i,1);gr('bergsLoja',L);const y=scrollY;pinta();scrollTo(0,y);document.querySelector(`[data-s="${d.s}"]`).focus({preventScroll:true})}});
+addEventListener('storage',pinta);document.addEventListener('visibilitychange',()=>document.hidden||pinta());addEventListener('pageshow',pinta);matchMedia('(max-width:860px)').addEventListener('change',pinta);setInterval(()=>{if(+aba<3)pinta()},2e4);
+}</script></body></html>
